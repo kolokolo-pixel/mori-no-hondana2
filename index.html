@@ -712,31 +712,16 @@
      カードの絵は加工しない。高さの違う絵も、切り取らず
      同じ大きさの枠の中に収める(余白はカードの地色に合わせる)。
      リンの準備中の箱も、同じ枠の大きさで並べる。 */
-  .charcard-hint-row{
-    display:flex; align-items:center; justify-content:space-between;
-    gap:10px; margin:16px 0 0;
-  }
-  .guide-card p.charcard-hint{
-    font-size:16px; font-weight:700; color:var(--forest-deep);
-    line-height:1.6; margin:0;
-  }
-  .charcard-arrows{ display:flex; gap:8px; flex-shrink:0; }
-  .charcard-arrow{
-    width:46px; height:46px; border-radius:50%; cursor:pointer;
-    border:1px solid rgba(160,138,92,.65);
-    background:linear-gradient(180deg, #FFFBF0, var(--ivory));
-    color:var(--forest-deep); font-family:inherit;
-    font-size:22px; font-weight:800; line-height:1;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .charcard-arrow:hover, .charcard-arrow:focus-visible{ border-color:#A08A5C; }
-  .charcard-arrow:focus-visible{ outline:3px solid rgba(232,180,99,.9); outline-offset:2px; }
+  /* 「← 横にスライド →」の案内文字と矢印ボタンは、本文の
+     「横にスライドすると、全員に会えます」で足りるので消した
+     (2026-12-29)。次のカードが少し見えるので、黙っていても
+     横に動くことは分かる。 */
   .charcard-slider{
     display:flex; gap:14px; overflow-x:auto;
     scroll-snap-type:x mandatory; overscroll-behavior-x:contain;
     -webkit-overflow-scrolling:touch;
     /* 箱の端まで広げて、カードを少しでも大きく見せる */
-    margin:8px -22px 2px; padding:8px 22px 16px;
+    margin:2px -22px 2px; padding:8px 22px 16px;
     scrollbar-width:none;
   }
   .charcard-slider::-webkit-scrollbar{ display:none; }
@@ -2428,15 +2413,6 @@ function charCardSlides(){
       </div>`;
   }).join("");
 }
-// 矢印ボタンでも1枚ずつ送れるように(横スライドが分かりにくい画面向け)。
-function scrollCharCards(dir){
-  const slider = document.getElementById("charcard-slider");
-  if(!slider) return;
-  const slide = slider.querySelector(".charcard-slide");
-  const step = slide ? slide.offsetWidth + 14 : slider.clientWidth;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  slider.scrollBy({ left: dir * step, behavior: reduce ? "auto" : "smooth" });
-}
 function annaiBody(key){
   switch(key){
     case "about": return `      <p>暮らしの森は、日々の暮らしから生まれた小さな物語の森です。</p>
@@ -2448,13 +2424,6 @@ function annaiBody(key){
         <a class="portal-link" href="${FIRST_STORY.u}" target="_blank" rel="noopener noreferrer" onclick="markMoodLitAndRender('${moodId(FIRST_STORY)}')">🌱 最初から読む（“暮らしの森”を知る 3話）<span class="portal-banner-arrow" aria-hidden="true">›</span></a>
       </div>`;
     case "residents": return `      <p>暮らしの森の住人たちです。横にスライドすると、全員に会えます。</p>
-      <div class="charcard-hint-row">
-        <p class="charcard-hint">← 横にスライド →</p>
-        <div class="charcard-arrows">
-          <button class="charcard-arrow" onclick="scrollCharCards(-1)" aria-label="前の住人のカードへ">‹</button>
-          <button class="charcard-arrow" onclick="scrollCharCards(1)" aria-label="次の住人のカードへ">›</button>
-        </div>
-      </div>
       <div class="charcard-slider" id="charcard-slider" aria-label="森の住人たちの紹介カード">${charCardSlides()}
       </div>
       <p>気になる住人がいたら、カードの下からその住人の本へどうぞ。</p>`;

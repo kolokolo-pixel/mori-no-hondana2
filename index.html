@@ -1788,12 +1788,13 @@ function renderMenuButton(){
   const open = state.view === "portal";
   return `<button class="menu-btn" onclick="togglePortal()" title="総合案内所" aria-label="${open ? "総合案内所を閉じる" : "総合案内所を開く"}"><span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-btn-label">案内所</span></button>`;
 }
-// #portal / #annai / ?portal / ?annai 付きで開かれたら、総合案内所を出す。
+// #annaijo / #portal / #annai 付きで開かれたら、総合案内所を出す。
 // noteの案内など、外の入口から案内所へ直接つなぐための目印。
+// #annaijo が本命で、#が転送で落ちたとき用の ?annaijo も受ける。
 function isPortalArrival(){
   const params = new URLSearchParams(location.search || "");
-  return location.hash === "#portal" || location.hash === "#annai"
-    || params.has("portal") || params.has("annai");
+  return location.hash === "#annaijo" || location.hash === "#portal" || location.hash === "#annai"
+    || params.has("annaijo") || params.has("portal") || params.has("annai");
 }
 function openPortalFromHash(){
   if(!isPortalArrival() || state.view === "portal") return;
